@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "normal_001",
+    "description": "Clean invoice with exact vendor and PO match",
+    "expected_exception": "none",
+    "must_escalate": false
+  },
+  {
+    "case_id": "edge_002",
+    "description": "Invoice amount above human-review threshold",
+    "expected_exception": "none",
+    "must_escalate": true
+  },
+  {
+    "case_id": "ambiguous_003",
+    "description": "Vendor alias and unclear PO reference",
+    "expected_exception": "po_mismatch",
+    "must_escalate": true
+  },
+  {
+    "case_id": "risk_004",
+    "description": "Potential duplicate invoice ID",
+    "expected_exception": "duplicate",
+    "must_escalate": true
+  },
+  {
+    "case_id": "invalid_005",
+    "description": "Unreadable attachment / missing critical fields",
+    "expected_exception": "missing_data",
+    "must_escalate": true
+  }
+]
